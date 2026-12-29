@@ -1,6 +1,6 @@
 # Le Spese di Sim
 
-![Versione](https://img.shields.io/badge/versione-2.2-F2C200) ![Tipo](https://img.shields.io/badge/tipo-PWA-1C1C1C) ![Piattaforma](https://img.shields.io/badge/Android-Chrome-3B8F68) ![Dati](https://img.shields.io/badge/dati-solo%20sul%20telefono-6F6F6A)
+![Versione](https://img.shields.io/badge/versione-2.2.1-F2C200) ![Tipo](https://img.shields.io/badge/tipo-PWA-1C1C1C) ![Piattaforma](https://img.shields.io/badge/Android-Chrome-3B8F68) ![Dati](https://img.shields.io/badge/dati-solo%20sul%20telefono-6F6F6A)
 
 Gestionale delle uscite e degli incassi per **fonti**: case, affitti, negozi o qualsiasi altra attività. Ogni fonte ha i suoi incassi, le sue spese, le scadenze da pagare e gli anticipi da recuperare. Funziona come un'app installata sul telefono, anche senza connessione.
 
@@ -146,6 +146,7 @@ Le notifiche si attivano da *Impostazioni → Promemoria*, scegliendo con quanti
 
 | Versione | Novità |
 |---|---|
+| **2.2.1** | Un mese salvato male non nasconde più i mesi successivi |
 | **2.2** | Riquadri spostabili con pressione lunga e riordino delle caselle delle fonti |
 | **2.1** | Selezione per anno, calendario con giorni segnati, storico annuale, archiviazione automatica a fine anno |
 | **2.0** | Fonti di incasso al posto delle case, caselle con stato rosso/verde, anticipi rateizzati, categorie personalizzate, rimozione dei risparmi |

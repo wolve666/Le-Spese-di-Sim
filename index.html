@@ -311,7 +311,7 @@ section.enter{animation:enter .35s cubic-bezier(.2,.8,.2,1)}
   </defs>
 </svg>
 <div class="wrap">
-  <div class="brandrow"><div class="brand">Le Spese di Sim</div><span class="ver">v2.2</span><button class="installbtn hidden" id="installBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Installa app</button></div>
+  <div class="brandrow"><div class="brand">Le Spese di Sim</div><span class="ver">v2.2.1</span><button class="installbtn hidden" id="installBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Installa app</button></div>
 
   <!-- HOME: caselle delle fonti -->
   <section id="v-home">
@@ -491,7 +491,7 @@ const locked = () => isArchived(S.year) && !S.unlock;
 
 /* ---------- Archivio ---------- */
 const Store = {
-  load(){ const out={settings:null,months:{}}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k===P+"settings") out.settings=JSON.parse(localStorage.getItem(k)); else if(k&&k.startsWith(P+"m-")) out.months[k.slice(P.length+2)]=JSON.parse(localStorage.getItem(k)); } }catch(e){} return out; },
+  load(){ const out={settings:null,months:{}}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k!==P+"settings"&&!(k&&k.startsWith(P+"m-"))) continue; try{ const v=JSON.parse(localStorage.getItem(k)); if(k===P+"settings") out.settings=v; else out.months[k.slice(P.length+2)]=v; }catch(err){ (out.rotti=out.rotti||[]).push(k); } } (out.rotti||[]).forEach(k=>localStorage.setItem("lss-rotto:"+k.slice(P.length),localStorage.getItem(k))); if(out.rotti) setTimeout(()=>toast("Un dato salvato era rovinato: gli altri mesi sono a posto"),1500); }catch(e){ console.warn("Lettura archivio",e); } return out; },
   save(id,d){ try{ localStorage.setItem(P+id, JSON.stringify(d)); }catch(e){ toast("Memoria piena: esporta un backup"); } },
   remove(id){ try{ localStorage.removeItem(P+id); }catch(e){} }
 };
